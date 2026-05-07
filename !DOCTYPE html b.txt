@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | A Journey For You</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --accent-primary: #ff3366;
+            --accent-secondary: #7000ff;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent manual scroll for the guided journey */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Background Effects --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            filter: blur(80px);
+            opacity: 0.5;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-1 { top: -10%; left: -10%; animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; animation-delay: -5s; opacity: 0.6; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 100px) scale(1.2); }
+        }
+
+        /* --- Container Logic --- */
+        .journey-container {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            pointer-events: none;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 40px;
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+
+        /* --- Typography & Elements --- */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* --- Interaction Elements --- */
+        .btn {
+            background: white;
+            color: black;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            margin-top: 10px;
+        }
+
+        /* --- Particle Canvas --- */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-nav {
+            position: fixed;
+            bottom: 40px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: var(--accent-primary);
+            transform: scale(1.5);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+
+        /* --- Custom Animations --- */
+        .floating-heart {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .cake-emoji {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 20px var(--accent-primary));
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <canvas id="particles"></canvas>
+
+    <div class="journey-container">
+        <!-- Section 1: Intro -->
+        <div class="section active" id="sec-1">
+            <h1 style="font-size: 1.5rem; letter-spacing: 4px; text-transform: uppercase;">A Digital Gift</h1>
+            <p>Today is a very special day because it's the day the world got a little brighter.</p>
+            <button class="btn" onclick="nextSection(2)">Open Your Gift</button>
+        </div>
+
+        <!-- Section 2: Personal Message -->
+        <div class="section" id="sec-2">
+            <div class="floating-heart">✨</div>
+            <h1>Hey, You.</h1>
+            <p>I wanted to create something as <span class="highlight">unique and beautiful</span> as you are. Just a small journey to celebrate everything that makes you amazing.</p>
+            <button class="btn" onclick="nextSection(3)">Let's Go</button>
+        </div>
+
+        <!-- Section 3: Gratitude -->
+        <div class="section" id="sec-3">
+            <h1>The little things...</h1>
+            <p>Whether it's your laugh, the way you see the world, or just your presence—you make every day feel like a celebration.</p>
+            <button class="btn" onclick="nextSection(4)">Continue</button>
+        </div>
+
+        <!-- Section 4: The Wish -->
+        <div class="section" id="sec-4">
+            <div class="cake-emoji">🎂</div>
+            <h1>Happy Birthday!</h1>
+            <p>May your 2025 be filled with endless joy, new adventures, and all the love you deserve. You are truly <span class="highlight">one of a kind</span>.</p>
+            <button class="btn" onclick="nextSection(5)">Final Note</button>
+        </div>
+
+        <!-- Section 5: The End -->
+        <div class="section" id="sec-5">
+            <h1>Always Here For You.</h1>
+            <p>I hope this brought a smile to your face. Enjoy your special day to the fullest!</p>
+            <button class="btn btn-ghost" onclick="nextSection(1)">Replay the Journey</button>
+        </div>
+    </div>
+
+    <div class="progress-nav" id="progress-nav">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function nextSection(step) {
+            // Remove active class from current
+            document.querySelector('.section.active').classList.remove('active');
+            
+            // Set new step
+            currentStep = step;
+            
+            // Add active class to new section
+            document.getElementById(`sec-${step}`).classList.add('active');
+            
+            // Update Dots
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === (step - 1));
+            });
+
+            // Trigger confetti on the birthday wish section
+            if(step === 4) {
+                createExplosion();
+            }
+        }
+
+        // --- Simple Particle System ---
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
+
+        // --- "Birthday Surprise" Confetti effect ---
+        function createExplosion() {
+            for(let i=0; i<50; i++) {
+                const p = new Particle();
+                p.x = canvas.width / 2;
+                p.y = canvas.height / 2;
+                p.speedX = (Math.random() - 0.5) * 10;
+                p.speedY = (Math.random() - 0.5) * 10;
+                p.opacity = 1;
+                particles.push(p);
+                
+                // Remove these fast particles after 2 seconds
+                setTimeout(() => {
+                    particles.splice(particles.indexOf(p), 1);
+                }, 2000);
+            }
+        }
+
+    </script>
+</body>
+</html>
